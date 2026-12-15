@@ -17,6 +17,11 @@ browser ──► faucet backend (public, does auth) ──► arkade-faucet-dae
 address, a bitcoin address, a BOLT11 invoice or a `bitcoin:` URI. `sats` is the most to pay; a
 destination that carries its own amount is paid that amount when it is lower and refused when it is
 higher. Returns `{ rail, status, amount, fee, txid?, swapId? }`; a 4xx means nothing left the wallet.
+
+Rails, in order: `ark` pays an Arkade address directly. `lightning` and `onchain-swap` are
+[Arkade Intents](https://github.com/arkade-os/ts-sdk/tree/master/packages/swap): a solver pays the
+invoice, or the bitcoin address, from the wallet's Arkade balance. `onchain` is the collaborative
+exit, used when no solver takes an on-chain quote.
 There is no user-level auth on the daemon — that belongs to the faucet
 backend. As defense in depth, set `INTERNAL_TOKEN` to require an `X-Internal-Token` header on
 `/send`.
@@ -95,6 +100,7 @@ disable the loop entirely (manual top-ups only).
 | `MIN_BALANCE`           | `100000`                         | Replenish threshold (sats).                                           |
 | `REPLENISH_AMOUNT`      | `1000000`                        | Top-up size requested from upstream (sats).                           |
 | `MAX_SEND`              | *(no cap)*                       | Optional backstop: refuse requests above this many sats. The faucet backend's quota and per-request max apply first. |
+| `DISABLED_RAILS`        | *(none)*                         | Comma-separated rail ids to switch off, e.g. `onchain-swap`.          |
 | `ALLOWED_ORIGIN`        | `*`                              | CORS. Set to the faucet backend origin if it calls in-browser.        |
 | `REPLENISH_INTERVAL_MS` | `30000`                          |                                                                       |
 

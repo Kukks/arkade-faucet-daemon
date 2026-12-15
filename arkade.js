@@ -7,10 +7,6 @@ import {
   Ramps,
   RestArkProvider,
   EsploraProvider,
-  PaymentRouter,
-  arkRail,
-  onchainRail,
-  walletFeeSource,
   BIP21,
   arkTarget,
   btcTarget,
@@ -22,7 +18,7 @@ import {
 } from "@arkade-os/sdk/repositories/sqlite";
 import {
   createSwapClient,
-  lightningRail,
+  createSwapPaymentRouter,
   isSwapError,
   SwapPaymentFailedError,
   REGISTRY_URL,
@@ -53,12 +49,11 @@ export async function initWallet(config) {
   await swaps.markets().catch((e) => console.warn(`swap market discovery failed: ${e.message}`));
   // Touching ready restores persisted swaps and resumes their claims and refunds after a restart.
   swaps.ready.catch((e) => console.warn(`swap restore failed: ${e.message}`));
-  // No on-chain swap rail: on mutinynet its solver accepted and funded a swap it never filled, holding
-  // the send until refund, while the collaborative exit pays the same addresses at no fee.
-  const router = new PaymentRouter({ wallet, prefs: { priority: ["ark", "lightning", "onchain"] } })
-    .use(arkRail())
-    .use(lightningRail(swaps))
-    .use(onchainRail({ feeInfo: walletFeeSource(wallet) }));
+  // 1 sat/vB is the swap client's own claim-fee floor; its live estimate raises the actual claim.
+  const router = createSwapPaymentRouter(wallet, swaps, {
+    claimFeeRateSatVb: 1,
+    prefs: { disabled: config.disabledRails },
+  });
   return { wallet, router };
 }
 

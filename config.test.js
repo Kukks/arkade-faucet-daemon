@@ -37,6 +37,11 @@ test("faucetApi trailing slash is stripped", () => {
   assert.equal(c.faucetApi, "https://faucet.example");
 });
 
+test("DISABLED_RAILS is a comma-separated list of rail ids", () => {
+  assert.deepEqual(loadConfig({ ...base }).disabledRails, []);
+  assert.deepEqual(loadConfig({ ...base, DISABLED_RAILS: "onchain-swap, lightning," }).disabledRails, ["onchain-swap", "lightning"]);
+});
+
 test("MAX_SEND must be a whole number of sats when set", () => {
   assert.equal(loadConfig({ ...base, MAX_SEND: "1000000" }).maxSend, 1000000);
   for (const MAX_SEND of ["abc", "-5", "1.5"]) {
