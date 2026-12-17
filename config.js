@@ -30,6 +30,7 @@ export function loadConfig(env = process.env) {
     minBalance: Number(env.MIN_BALANCE ?? 100000),
     replenishAmount: Number(env.REPLENISH_AMOUNT ?? 1000000),
     maxSend: optionalSats(env, "MAX_SEND"),
+    disabledRails: (env.DISABLED_RAILS ?? "").split(",").map((id) => id.trim()).filter(Boolean),
     allowedOrigin: env.ALLOWED_ORIGIN ?? "*",
     replenishIntervalMs: Number(env.REPLENISH_INTERVAL_MS ?? 30000),
   };
