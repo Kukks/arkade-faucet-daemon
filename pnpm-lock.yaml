@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@arkade-os/sdk':
-        specifier: 0.5.22
-        version: 0.5.22
+        specifier: 0.5.24
+        version: 0.5.24
       '@arkade-os/swap':
-        specifier: 0.1.24
-        version: 0.1.24
+        specifier: 0.1.26
+        version: 0.1.26
       eventsource:
         specifier: 4.1.0
         version: 4.1.0
@@ -30,8 +30,8 @@ importers:
 
 packages:
 
-  '@arkade-os/sdk@0.5.22':
-    resolution: {integrity: sha512-BlWLGqq/tLgcOLsDz9ZFyZbRnOoeRp2WX0PYTHqPFFCi2wgttNgoX5k60icNhv6ZMiFLopnen6WWfeazcUXA/g==}
+  '@arkade-os/sdk@0.5.24':
+    resolution: {integrity: sha512-4PwpBZI70B8gZwforVAKIe+ExdAveAUae76RorkEgLi1f1IFZlxy6AarFGh9+vah52eiP2LwZS6jhThyjlV6rg==}
     engines: {node: '>=22.13.0 <27'}
     peerDependencies:
       '@arkade-os/compiler': ^0.1.0 || ^0.2.0
@@ -58,8 +58,8 @@ packages:
     resolution: {integrity: sha512-yeLbevIUMXsCYI61EeFrjN39I4HPUPe9MdEml1FPw6qn2phm8unQewcyg50U75E8SJsyP0b/XTBeH0KdvT1qEA==}
     engines: {node: '>=20.19'}
 
-  '@arkade-os/swap@0.1.24':
-    resolution: {integrity: sha512-kjdivFYoDuL+1wMw2DRCNn5hgSSoA/jf+VohbejDc/b/01xgUWfEM4UHhcUPm06wHVRlS14tyMHxm+V46OXpRw==}
+  '@arkade-os/swap@0.1.26':
+    resolution: {integrity: sha512-Y1VVmoDCf4JGmpZrOliNlBjq/PcgVXVu6fR1nP2sfIb0UnUxfYfzoVjD3jOldoCmbUKbdRNXllZOLFBe85nrQw==}
     engines: {node: '>=22.13.0'}
 
   '@bitcoinerlab/descriptors-core@3.1.7':
@@ -238,18 +238,6 @@ packages:
     resolution: {integrity: sha512-pBjfFqb9j2FBz7NPbnd8r2lOYanEw8ACzfKxOtHCgEGqre5QiTax5XHLVgbsiOvST0vmsHAiMtkJPvsZm77PIQ==}
     engines: {node: '>=10'}
 
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
-    engines: {node: '>=10.0.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: '>=5.0.2'
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
-
   ws@8.23.1:
     resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
@@ -264,7 +252,7 @@ packages:
 
 snapshots:
 
-  '@arkade-os/sdk@0.5.22':
+  '@arkade-os/sdk@0.5.24':
     dependencies:
       '@bitcoinerlab/descriptors-scure': 3.1.7
       '@marcbachmann/cel-js': 8.0.0
@@ -296,9 +284,9 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@arkade-os/swap@0.1.24':
+  '@arkade-os/swap@0.1.26':
     dependencies:
-      '@arkade-os/sdk': 0.5.22
+      '@arkade-os/sdk': 0.5.24
       '@arkade-os/solver-discovery': 0.5.0
       '@noble/ciphers': 2.1.1
       '@noble/curves': 2.4.0
@@ -427,9 +415,9 @@ snapshots:
     dependencies:
       eventsource-parser: 3.1.0
 
-  isomorphic-ws@5.0.0(ws@8.21.0):
+  isomorphic-ws@5.0.0(ws@8.23.1):
     dependencies:
-      ws: 8.21.0
+      ws: 8.23.1
 
   light-bolt11-decoder@3.2.0:
     dependencies:
@@ -473,12 +461,10 @@ snapshots:
 
   ws-electrumx-client@1.0.5:
     dependencies:
-      isomorphic-ws: 5.0.0(ws@8.21.0)
-      ws: 8.21.0
+      isomorphic-ws: 5.0.0(ws@8.23.1)
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
-
-  ws@8.21.0: {}
 
   ws@8.23.1: {}
